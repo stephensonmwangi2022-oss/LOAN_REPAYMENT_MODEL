@@ -24,3 +24,4 @@ The project compares three models. Based on current training:
 * **Decision Tree**: (0.8323215386014)
 
 *The Random Forest model is currently saved as `loan_model.pkl` for production use.*
+

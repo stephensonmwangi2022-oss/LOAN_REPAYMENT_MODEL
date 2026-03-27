@@ -1,11 +1,9 @@
-# 1. Python temporary files (The most important one!)
+
 __pycache__/
 *.py[cod]
 
-# 2. Virtual environments (If you ever create one)
 venv/
 .venv/
 env/
 
-# 3. VS Code specific settings
 .vscode/

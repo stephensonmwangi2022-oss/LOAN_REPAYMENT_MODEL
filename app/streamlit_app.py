@@ -84,9 +84,7 @@ col_btn1, col_btn2, col_btn3 = st.columns([1, 2, 1])
 with col_btn2:
     predict_btn = st.button("🔍 Analyze Loan Risk", use_container_width=True)
 
-# --- PREDICTION ---
 if predict_btn:
-
     prediction = model.predict(input_df)[0]
 
     try:
@@ -99,7 +97,6 @@ if predict_btn:
 
     if probability is not None:
         score = probability * 100
-
         # --- RISK DISPLAY ---
         if score >= 70:
             st.success(f"✅ **Low Risk Borrower**\n\nConfidence: {score:.2f}%")
@@ -108,22 +105,21 @@ if predict_btn:
         else:
             st.error(f"❌ **High Risk Borrower**\n\nConfidence: {score:.2f}%")
 
-        # --- PROGRESS BAR ---
         st.progress(int(score))
 
         # --- INTERPRETATION ---
         st.markdown("### 💡 Interpretation")
-
         if score < 40:
             st.write("This applicant shows **high financial risk**. Loan approval should be carefully reconsidered.")
         elif score < 70:
             st.write("This applicant has **moderate stability**, but some risk factors exist. Proceed with caution.")
         else:
             st.write("This applicant has a **strong financial profile** with a high likelihood of repayment.")
-
     else:
         # fallback
         if prediction == 1:
             st.success("✅ Loan Likely to be Paid Back")
         else:
             st.error("❌ High Risk of Default")
+
+   
