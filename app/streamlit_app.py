@@ -23,7 +23,7 @@ with st.sidebar:
     image_path = os.path.join(base_path, "loan.jpg")
     try:
         img = Image.open(image_path)
-        st.image(img, use_container_width=True)
+        st.image(img, width='stretch')
     except:
         st.warning("Image not found.")
 
@@ -82,7 +82,7 @@ input_df = pd.DataFrame(input_data)
 # --- CENTERED BUTTON ---
 col_btn1, col_btn2, col_btn3 = st.columns([1, 2, 1])
 with col_btn2:
-    predict_btn = st.button("🔍 Analyze Loan Risk", use_container_width=True)
+    predict_btn = st.button("🔍 Analyze Loan Risk", width='stretch')
 
 if predict_btn:
     prediction = model.predict(input_df)[0]
